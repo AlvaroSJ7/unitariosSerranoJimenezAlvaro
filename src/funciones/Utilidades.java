@@ -95,8 +95,22 @@ public class Utilidades {
      * @return        el índice del primer elemento > valor, o -1 si no existe
      */
     public static int primerMayor(int[] array, int valor) {
-        // IMPLEMENTA ESTE MÉTODO
-        return 0;
+            // 1. Recorremos el array usando un bucle 'for' clásico.
+            // Usamos 'i' porque necesitamos saber en qué posición estamos.
+            for (int i = 0; i < array.length; i++) {
+
+                // 2. Comparamos el elemento actual (array[i]) con el valor dado.
+                if (array[i] > valor) {
+                    // 3. ¡Lo encontramos! Devolvemos la posición (i) inmediatamente.
+                    // Al hacer return, la función termina y no sigue buscando.
+                    return i;
+                }
+            }
+
+            // 4. Si el bucle termina y llegamos aquí, es que nunca entramos en el 'if'.
+            // Significa que ningún número era mayor, así que devolvemos -1.
+            return -1;
+        }
 
     }
 
@@ -113,8 +127,25 @@ public class Utilidades {
      * @return      el número de elementos del array que están dentro del rango [min, max]
      */
     public static int cuentaEnRango(int[] array, int min, int max) {
-        // IMPLEMENTA ESTE MÉTODO
-        return 0;
-    }
+            // 1. Regla de seguridad: Si el min es mayor que el max, no tiene sentido.
+            if (min > max) {
+                throw new IllegalArgumentException("El valor mínimo no puede ser mayor que el máximo.");
+            }
 
-}
+            // 2. Preparamos una variable para contar.
+            int contador = 0;
+
+            // 3. Recorremos el array elemento a elemento.
+            // 'num' tomará el valor de cada elemento en cada vuelta del bucle.
+            for (int num : array) {
+                // 4. Comprobamos si el número está en el rango [min, max].
+                if (num >= min && num <= max) {
+                    contador++; // Si está, sumamos 1 al contador.
+                }
+            }
+
+            // 5. Devolvemos el resultado final.
+            return contador;
+        }
+
+
